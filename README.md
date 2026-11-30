@@ -37,14 +37,15 @@ Tools/
 
 ```powershell
 WTDR.Next.Cli.exe info
-WTDR.Next.Cli.exe apply-config --config WTDR_Config.ini --mode deploy
-WTDR.Next.Cli.exe apply-pack --pack Pack\Chrome.Pack --mode desktop
+WTDR.Next.Cli.exe apply-config --config WTDR_Config.ini --mode deploy --yes
+WTDR.Next.Cli.exe apply-pack --pack Pack\Chrome.Pack --mode desktop --yes
 WTDR.Next.Cli.exe optimize --profile Profiles\Balanced.json --dry-run
+WTDR.Next.Cli.exe optimize --profile Profiles\Balanced.json --yes
 WTDR.Next.Cli.exe image info --image Windows.esd
 WTDR.Next.Cli.exe image apply --image Windows.esd --index 1 --target D:\Mount
 ```
 
-退出码：`0` 成功，`1` 参数错误，`3` 权限不足，`4` 执行失败。需要执行系统修改、优化或镜像操作时，应使用管理员权限运行。
+执行 `apply-config`、`apply-pack` 或非 dry-run 的 `optimize` 时，CLI 会先提示确认正在修改当前运行系统；自动化或无人值守场景使用 `--yes` 跳过提示。退出码：`0` 成功，`1` 参数错误，`3` 权限不足，`4` 执行失败，`6` 用户取消。需要执行系统修改、优化或镜像操作时，应使用管理员权限运行。
 
 ## 软件包格式（MVP）
 
