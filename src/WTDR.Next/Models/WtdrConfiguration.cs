@@ -20,4 +20,7 @@ public sealed class WtdrConfiguration
     public bool RdpEnabled { get; init; }
     public int RdpPort { get; init; }
     public bool LimitBlankPasswordRdp { get; init; }
+    public bool OptimizationEnabled { get; init; }
+    public bool OptimizationDryRun { get; init; }
+    public string OptimizationProfile { get; init; } = "";
 }

@@ -1,6 +1,6 @@
 # WTDR.Next
 
-现代版 WTDR 的第一阶段实现：面向 Windows 的软件包扫描与执行器，使用 C#、.NET 11、WinUI 3 和 Windows App SDK。
+现代版 WTDR 的第一阶段实现：面向 Windows 的 CLI/Core 软件包扫描与执行器，以及 WinUI 3 客户端，使用 C#、.NET 11 和 Windows App SDK。
 
 ## 当前功能
 
@@ -15,6 +15,36 @@
 - 兼容 `ReadyDeploy`、`Deploying`、`DeployOK`、`FirstLogon`、`FirstDesktop` 任务段
 - 支持 `R|程序|参数` 和 `C|命令` 任务
 - 支持调用外部 `7z.exe` 应用 `.7z` 软件包
+- 支持通过 `[Optimization]` 配置执行 JSON 优化 Profile
+- 提供独立的 `WTDR.Next.Cli.exe`，可在无桌面环境执行核心操作
+
+## CLI
+
+CLI 与 GUI 共用同一套 Core 服务，发布目录可以按以下结构组织：
+
+```text
+WTDR.Next.Cli.exe
+WTDR.Next.Gui.exe
+WTDR_Config.ini
+Pack/
+Profiles/
+Logs/
+State/
+Tools/
+```
+
+常用命令：
+
+```powershell
+WTDR.Next.Cli.exe info
+WTDR.Next.Cli.exe apply-config --config WTDR_Config.ini --mode deploy
+WTDR.Next.Cli.exe apply-pack --pack Pack\Chrome.Pack --mode desktop
+WTDR.Next.Cli.exe optimize --profile Profiles\Balanced.json --dry-run
+WTDR.Next.Cli.exe image info --image Windows.esd
+WTDR.Next.Cli.exe image apply --image Windows.esd --index 1 --target D:\Mount
+```
+
+退出码：`0` 成功，`1` 参数错误，`3` 权限不足，`4` 执行失败。需要执行系统修改、优化或镜像操作时，应使用管理员权限运行。
 
 ## 软件包格式（MVP）
 
@@ -52,6 +82,7 @@ Task1=
 ```powershell
 dotnet build WTDR.Next.sln
 dotnet run --project src/WTDR.Next
+dotnet run --project src/WTDR.Next.Cli -- info
 ```
 
 部署模式：
@@ -63,5 +94,14 @@ dotnet run --project src/WTDR.Next -- /Update
 ```
 
 将 `WTDR_Config.ini` 放到程序目录后，部署窗口会自动执行配置中的阶段任务；软件包目录约定为 `WTDR.Pack\Pack`。应用 `.7z` 包时，需要将 `7z.exe` 放到程序目录或加入系统 PATH。
+
+优化 Profile 示例位于 `Profiles/Balanced.json` 和 `Profiles/Privacy.json`，默认不会自动执行。配置启用方式：
+
+```ini
+[Optimization]
+Enabled=1
+DryRun=1
+Profile=Balanced.json
+```
 
 本目录不包含旧的 WTDR 文档项目；附件 JSON 仅作为需求参考保留。

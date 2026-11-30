@@ -26,6 +26,9 @@ public sealed class WtdrConfigurationLoader
             ,RdpEnabled = ini.Get("RDP", "Enable") == "1"
             ,RdpPort = int.TryParse(ini.Get("RDP", "Port"), out var rdpPort) ? rdpPort : 0
             ,LimitBlankPasswordRdp = ini.Get("RDP", "LimitBlankPwd") == "1"
+            ,OptimizationEnabled = ini.Get("Optimization", "Enabled") == "1"
+            ,OptimizationDryRun = ini.Get("Optimization", "DryRun") == "1"
+            ,OptimizationProfile = ini.Get("Optimization", "Profile")
         };
 
         foreach (var section in new[] { "ReadyDeploy", "Deploying", "DeployOK", "FirstLogon", "FirstDesktop" })

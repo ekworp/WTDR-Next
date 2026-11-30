@@ -1,0 +1,32 @@
+{
+  "name": "Privacy",
+  "description": "隐私和消费者体验优化示例；可能影响诊断、推荐和部分后台功能。",
+  "operations": [
+    {
+      "type": "registry",
+      "target": "限制系统遥测",
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "name": "AllowTelemetry",
+      "valueType": "DWord",
+      "value": 0
+    },
+    {
+      "type": "registry",
+      "target": "关闭消费者体验",
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+      "name": "DisableWindowsConsumerFeatures",
+      "valueType": "DWord",
+      "value": 1
+    },
+    {
+      "type": "scheduledTask",
+      "target": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+      "value": "Disable"
+    },
+    {
+      "type": "scheduledTask",
+      "target": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip",
+      "value": "Disable"
+    }
+  ]
+}

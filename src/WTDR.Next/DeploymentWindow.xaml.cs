@@ -16,6 +16,8 @@ public partial class DeploymentWindow : Window
     private readonly EnvironmentService _environmentService = new();
     private readonly FileLogger _logger = new();
     private readonly DeploymentStateStore _stateStore = new();
+    private readonly OptimizationProfileLoader _optimizationLoader = new();
+    private readonly OptimizationService _optimizationService = new();
     private readonly string _mode;
 
     public DeploymentWindow(string mode)
@@ -78,6 +80,14 @@ public partial class DeploymentWindow : Window
 
             StageText.Text = "正在应用系统配置";
             await _systemOperations.ApplyAsync(configuration, AppContext.BaseDirectory, progress, CancellationToken.None);
+            if (configuration.OptimizationEnabled && !string.IsNullOrWhiteSpace(configuration.OptimizationProfile))
+            {
+                var profilePath = Path.IsPathRooted(configuration.OptimizationProfile)
+                    ? configuration.OptimizationProfile
+                    : Path.Combine(AppContext.BaseDirectory, "Profiles", configuration.OptimizationProfile);
+                var profile = _optimizationLoader.Load(profilePath);
+                await _optimizationService.ApplyAsync(profile, configuration.OptimizationDryRun, progress, CancellationToken.None);
+            }
 
             StageText.Text = "部署完成";
             CurrentTaskText.Text = "所有部署任务已执行完成。";

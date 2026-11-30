@@ -1,0 +1,20 @@
+{
+  "name": "Balanced",
+  "description": "低风险基础优化示例；默认不启用。",
+  "operations": [
+    {
+      "type": "registry",
+      "target": "禁用部分消费者体验推荐",
+      "scope": "Machine",
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+      "name": "DisableWindowsConsumerFeatures",
+      "valueType": "DWord",
+      "value": 1
+    },
+    {
+      "type": "scheduledTask",
+      "target": "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater",
+      "value": "Disable"
+    }
+  ]
+}
